@@ -1,0 +1,10 @@
+{
+  "name": "Cael Mix Studio",
+  "short_name": "Cael Mix",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#10141d",
+  "theme_color": "#10141d",
+  "description": "A two-deck local audio mixing prototype.",
+  "icons": []
+}
