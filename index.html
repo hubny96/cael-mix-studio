@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10141d">
+<link rel="manifest" href="manifest.json">
+<title>Cael Mix Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#10141d;--panel:#1b2432;--panel2:#222e40;--mint:#65e6d1;--violet:#aa9cff;--muted:#9aa8bc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f4f7fb;font:15px system-ui,-apple-system,sans-serif}
+header{padding:20px 16px 12px;display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:1050px;margin:auto}
+.brand{font-weight:900;letter-spacing:.13em}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.18em}
+main{max-width:1050px;margin:auto;padding:8px 14px 32px}.top{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(120deg,#1c2b3c,#191e30);padding:16px;border:1px solid #334258;border-radius:18px;margin-bottom:14px}
+.bpm{font-size:30px;font-weight:800;color:var(--mint)}.muted{color:var(--muted);font-size:12px}
+.decks{display:grid;grid-template-columns:1fr 1fr;gap:12px}.deck,.mixer,.effects,.apple{background:var(--panel);border:1px solid #334258;border-radius:18px;padding:14px;margin-bottom:12px;min-width:0}
+.deckhead{display:flex;justify-content:space-between;align-items:center;font-weight:800;letter-spacing:.08em}
+.platter{width:116px;height:116px;border-radius:50%;margin:12px auto;background:radial-gradient(circle,#10141d 0 12%,#667080 13% 15%,#151a24 16% 55%,#343e4d 56% 58%,#10141d 59%);display:grid;place-items:center;border:5px solid #2b3545}
+.platter span{width:18px;height:18px;background:var(--mint);border-radius:50%}
+.deck:nth-child(2) .platter span{background:var(--violet)}
+.track{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;margin:6px 0}
+.wave{height:38px;border-radius:8px;background:repeating-linear-gradient(90deg,#65e6d1 0 2px,transparent 2px 6px),#17202c;opacity:.65;margin:10px 0}
+.deck:nth-child(2) .wave{background:repeating-linear-gradient(90deg,#aa9cff 0 2px,transparent 2px 6px),#17202c}
+button,.filebtn{border:0;border-radius:10px;padding:11px 13px;background:#344257;color:#fff;font-weight:700;cursor:pointer}
+button.primary{background:var(--mint);color:#071b1a}button:disabled{opacity:.45}
+.controls{display:flex;gap:8px;flex-wrap:wrap}.controls button{flex:1}
+input[type=file]{width:100%;font-size:12px;color:var(--muted);margin:9px 0}
+input[type=range]{width:100%;accent-color:var(--mint)}
+label{display:block;color:var(--muted);font-size:12px;margin:10px 0 4px}
+h3{font-size:14px;letter-spacing:.08em;margin:0 0 12px}
+.eqgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.eq{text-align:center}.eq input{writing-mode:vertical-lr;direction:rtl;height:100px;width:25px}
+.crosslabels{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+.apple{border-color:#5b4b86}.status{padding:10px;border-radius:10px;background:#141b28;color:var(--muted);font-size:12px;line-height:1.5}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:14px}
+@media(max-width:650px){.decks{grid-template-columns:1fr}.platter{width:100px;height:100px}.top{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header><div class="brand">CAEL MIX <small>PRO DJ STUDIO · WEB EDITION</small></div><span class="muted">V0.1 · LOCAL MIXER</span></header>
+<main>
+<section class="top"><div><div class="muted">MASTER TEMPO</div><div class="bpm"><span id="bpmVal">120</span> <small style="font-size:13px">BPM</small></div></div><div style="text-align:right"><div class="muted">AUDIO ENGINE</div><strong id="engineState">Ready · Load audio</strong></div></section>
+<section class="decks">
+  <article class="deck">
+    <div class="deckhead"><span>DECK A</span><span style="color:var(--mint)">● A</span></div>
+    <div class="platter"><span></span></div><div class="track" id="nameA">No track loaded</div><div class="wave"></div>
+    <input id="fileA" type="file" accept="audio/*">
+    <div class="controls"><button class="primary" id="playA">PLAY</button><button id="stopA">STOP</button></div>
+    <label>Deck A volume</label><input id="volA" type="range" min="0" max="1" step=".01" value="1">
+  </article>
+  <article class="deck">
+    <div class="deckhead"><span>DECK B</span><span style="color:var(--violet)">● B</span></div>
+    <div class="platter"><span></span></div><div class="track" id="nameB">No track loaded</div><div class="wave"></div>
+    <input id="fileB" type="file" accept="audio/*">
+    <div class="controls"><button class="primary" id="playB">PLAY</button><button id="stopB">STOP</button></div>
+    <label>Deck B volume</label><input id="volB" type="range" min="0" max="1" step=".01" value="1">
+  </article>
+</section>
+<section class="mixer">
+  <h3>MASTER MIXER · CROSSFADER</h3>
+  <div class="crosslabels"><span>DECK A</span><span>DECK B</span></div>
+  <input id="cross" type="range" min="0" max="100" value="50">
+  <h3 style="margin-top:18px">3-BAND EQUALIZER · MASTER</h3>
+  <div class="eqgrid">
+    <div class="eq"><label>BASS</label><input id="bass" type="range" min="-18" max="18" value="0"><div id="bassVal">0 dB</div></div>
+    <div class="eq"><label>MID</label><input id="mid" type="range" min="-18" max="18" value="0"><div id="midVal">0 dB</div></div>
+    <div class="eq"><label>TREBLE</label><input id="treble" type="range" min="-18" max="18" value="0"><div id="trebleVal">0 dB</div></div>
+  </div>
+</section>
+<section class="effects">
+  <h3>MASTER CONTROLS</h3>
+  <label>Tempo (BPM display only in this prototype)</label><input id="bpm" type="range" min="70" max="180" value="120">
+  <label>Master volume</label><input id="master" type="range" min="0" max="1" step=".01" value=".85">
+  <div class="muted">Audio files you own or have permission to use can be loaded into both decks. This prototype applies real crossfading and EQ to those local files.</div>
+</section>
+<section class="apple">
+  <h3>APPLE MUSIC · CONNECTION SETUP</h3>
+  <p class="muted">Apple Music sign-in and catalog access will be enabled after the app has a secure MusicKit developer token.</p>
+  <button id="appleConnect" class="primary">Prepare Apple Music connection</button>
+  <div class="status" id="appleStatus" style="margin-top:10px">Not connected. No Apple credentials are requested or stored by this prototype.</div>
+</section>
+<footer>CAEL MIX STUDIO · Respect copyright and Apple Music playback restrictions.</footer>
+</main>
+<script>
+const ctx = new (window.AudioContext || window.webkitAudioContext)();
+const master = ctx.createGain(), low = ctx.createBiquadFilter(), mid = ctx.createBiquadFilter(), high = ctx.createBiquadFilter();
+low.type='lowshelf'; low.frequency.value=250; mid.type='peaking'; mid.frequency.value=1000; mid.Q.value=0.8; high.type='highshelf'; high.frequency.value=4000;
+low.connect(mid);mid.connect(high);high.connect(master);master.connect(ctx.destination);
+const decks={};
+function setupDeck(id){
+ const audio=new Audio();audio.crossOrigin='anonymous';audio.loop=false;
+ const source=ctx.createMediaElementSource(audio), gain=ctx.createGain();source.connect(gain);gain.connect(low);
+ decks[id]={audio,gain,source};
+}
+setupDeck('A');setupDeck('B');
+function setCross(){const x=+document.getElementById('cross').value/100;decks.A.gain.gain.value=Math.cos(x*Math.PI/2)*+document.getElementById('volA').value;decks.B.gain.gain.value=Math.sin(x*Math.PI/2)*+document.getElementById('volB').value;}
+function load(id,file){if(!file)return;const d=decks[id];d.audio.src=URL.createObjectURL(file);document.getElementById('name'+id).textContent=file.name;document.getElementById('engineState').textContent='Audio loaded';}
+['A','B'].forEach(id=>{
+ document.getElementById('file'+id).addEventListener('change',e=>load(id,e.target.files[0]));
+ document.getElementById('play'+id).onclick=async()=>{await ctx.resume();if(!decks[id].audio.src){alert('Load an audio file first.');return;}decks[id].audio.play();};
+ document.getElementById('stop'+id).onclick=()=>{decks[id].audio.pause();decks[id].audio.currentTime=0;};
+ document.getElementById('vol'+id).oninput=setCross;
+});
+document.getElementById('cross').oninput=setCross;setCross();
+[['bass',low],['mid',mid],['treble',high]].forEach(([id,node])=>document.getElementById(id).oninput=e=>{node.gain.value=+e.target.value;document.getElementById(id+'Val').textContent=e.target.value+' dB';});
+document.getElementById('master').oninput=e=>master.gain.value=+e.target.value;
+document.getElementById('bpm').oninput=e=>document.getElementById('bpmVal').textContent=e.target.value;
+document.getElementById('appleConnect').onclick=()=>{document.getElementById('appleStatus').textContent='Apple MusicKit is not activated yet. A secure developer token endpoint and Apple MusicKit configuration are required before sign-in can be enabled.';};
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
+</script>
+</body></html>
